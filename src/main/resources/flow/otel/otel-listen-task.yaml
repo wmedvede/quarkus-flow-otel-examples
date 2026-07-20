@@ -1,0 +1,22 @@
+document:
+  dsl: '1.0.0'
+  namespace: otel
+  name: otel-listen-task
+  version: '1.0.0'
+do:
+  - waitForEvent:
+      listen:
+        read: data
+        to:
+          all:
+            - with:
+                type: otel.test.listen.event1
+            - with:
+                type: otel.test.listen.event2
+      foreach:
+        item: eventData
+        at: index
+        do:
+          - setEventData:
+              set:
+                set-event-data: ${$eventData.message}
