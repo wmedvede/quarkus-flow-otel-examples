@@ -86,7 +86,7 @@ curl -X 'POST' \
 
 ### otel-set-task
 
-```
+```bash
 curl -X 'POST' \
   'http://localhost:8080/otel-workflows/otel-set-task' \
   -H 'accept: application/json' \
